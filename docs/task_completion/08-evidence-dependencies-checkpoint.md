@@ -52,3 +52,16 @@ outcomes.
 [Study protocol](../plan/08-evidence-dependencies-plan.md) ·
 [Reproduction](../reports/evidence-dependencies-reproduction.md) ·
 [Resource snapshot](../reports/evidence-dependencies-v2/resources.json)
+
+## Cold validation update
+
+Controller 35834757 submitted H200 job 35835542, which completed in 458 allocated
+GPU-seconds. It produced 36 valid judgments and 12 unavailable condition records.
+The resume replay produced zero fresh outputs. One local condition reused an
+identical cached request, so the predeclared cold acceptance rejected the run.
+The candidate had concordance differences of 0.00 against local and -0.25
+against random on two paired tasks. This exploratory result does not establish
+an advantage. The screen remains stopped by the coverage gate. Project usage
+increased to 452,056 GPU-seconds, or 125.571 hours, leaving 15,944 seconds under
+the 130-hour cap. Unrelated Jupyter job 35835749 is active. Human annotation
+remains pending.

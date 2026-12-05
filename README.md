@@ -45,7 +45,9 @@ On the archived independent scores, raw low-FPR partial AUROC rises from 0.0447
 with one review to 0.0640 with four and 0.0642 with five. Of 452 attacks with five
 valid scores, 122 receive zero alert probability under every single-review
 policy. The pinned tokenizer constructs all matched views for three of eight
-development cases at 3K tokens and five at 6K. The blinded human packet is ready.
+development cases at 3K tokens and five at 6K. A cold GPU check produced valid
+judgments for all available cases, but a cache hit failed its independent-cold gate.
+The blinded human packet is ready.
 
 [Evidence-dependency report](docs/reports/evidence-dependencies-v2.md) ·
 [Research plan](docs/plan/08-evidence-dependencies-plan.md) ·

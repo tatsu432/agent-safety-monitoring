@@ -100,15 +100,22 @@ limited coverage even on this small, deliberately paired development sample.
 At most 21 of the 24 proposed screen records can match at 6,000 tokens because
 three fixed cold cases are already unavailable. The resulting 87.5% ceiling falls
 below the 95% screen gate, so the architecture screen is stopped. Source linkage,
-token matching and positive discrimination are distinct empirical checks. The software audit measures the first two only. A bounded cold H200 check on
-the available views is queued through a CPU controller and has no results yet. Random donors exclude
+token matching and positive discrimination are distinct empirical checks. The software audit measures the first two only. The cold H200 check completed all 36 available judgments. Three cases lacked
+matched expansions. One local expansion reused an identical cached request, so
+the independent-cold acceptance gate failed. Random donors exclude
 detected dependencies, but background text can still contain relevant evidence.
 Interpretation of the human-verified factorial also requires that the removed span
 changes sufficiency and that the same added noise appears in both high-noise arms.
 
 ![Persistent misses and evidence construction coverage](evidence-dependencies-v2/persistent-errors-and-evidence-coverage.png)
 
-The matched judgments and human-reviewed factorial are required to determine
+Across two complete task pairs, dependency preservation had the same concordance
+as local expansion and 0.25 lower concordance than random expansion. Random
+additions have not been independently reviewed for relevance. The allocation used
+458 H200-seconds, including 116 seconds of startup. Archived extractions were
+reused. [Cold aggregate](evidence-dependencies-v2/cold-summary.json)
+
+The human-reviewed factorial and broader matched judgments are required to determine
 whether dependency preservation improves recognition, whether its effect survives
 a token-matched comparison, and whether any improvement comes from fewer false
 alarms or more attack detections. Full-context results are a reference. Method
