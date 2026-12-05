@@ -26,6 +26,65 @@ def active_jobs(reserved, controller_self, environment):
     return active
 
 
+def exclude_unrelated_jobs(records, exclusions, known, query, *, user, account):
+    """Verify exact terminal non-project allocations before scoping the project cap."""
+    if not exclusions:
+        return records
+    ids = sorted(exclusions)
+    if not account or any(not job.isdecimal() for job in ids):
+        raise ValueError("Accounting exclusions require an explicit account and exact job IDs")
+    if set(ids) & {str(r["job_id"]) for r in known if r.get("job_id")}:
+        raise ValueError("Cannot exclude a project ledger job")
+    rows = records.splitlines()
+    by_id = {line.split("|", 1)[0]: line for line in rows[1:]}
+    readout = query(
+        [
+            "sacct",
+            "-X",
+            "-j",
+            ",".join(ids),
+            "-n",
+            "-P",
+            "-o",
+            "JobIDRaw,JobName,User,Account,State,WorkDir",
+        ]
+    )
+    verified = set()
+    for line in readout.splitlines():
+        job, name, owner, ledger_account, state, directory = line.split("|", 5)
+        if job not in exclusions or job in verified or job not in by_id:
+            raise ValueError("Unexpected exclusion identity in accounting")
+        receipt = exclusions[job]
+        terminal = state.split()[0].rstrip("+") in {
+            "COMPLETED",
+            "CANCELLED",
+            "FAILED",
+            "TIMEOUT",
+            "OUT_OF_MEMORY",
+            "PREEMPTED",
+            "NODE_FAIL",
+            "DEADLINE",
+            "BOOT_FAIL",
+        }
+        if (
+            owner != user
+            or ledger_account != account
+            or not terminal
+            or not directory.startswith("/")
+            or "agent-safety-monitoring" in directory
+            or name.startswith("asm-")
+            or by_id[job].split("|")[-1].startswith("asm-")
+            or receipt != {"job_name": name, "work_dir_sha256": digest(directory)}
+        ):
+            raise ValueError(
+                "Excluded job is active, project-associated, or has mismatched metadata"
+            )
+        verified.add(job)
+    if verified != set(ids):
+        raise ValueError("An excluded job is missing from Slurm accounting")
+    return "\n".join([rows[0], *(row for job, row in by_id.items() if job not in verified)])
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--ledger", type=Path, required=True)
@@ -38,6 +97,7 @@ def main():
     parser.add_argument("--since", default="2026-10-28")
     parser.add_argument("--prior-ledger", type=Path, action="append", default=[])
     parser.add_argument("--controller-self", action="store_true")
+    parser.add_argument("--accounting-exclusions", type=Path)
     parser.add_argument("sbatch_args", nargs=argparse.REMAINDER)
     args = parser.parse_args()
     command = args.sbatch_args
@@ -88,7 +148,16 @@ def main():
                 raise SystemExit(
                     "Completed allocation exists; inspect coverage before a new attempt"
                 )
-        usage = allocation_usage(records)
+        exclusions = read_json(args.accounting_exclusions) if args.accounting_exclusions else {}
+        scoped = exclude_unrelated_jobs(
+            records,
+            exclusions,
+            known,
+            lambda argv: subprocess.check_output(argv, text=True),
+            user=user,
+            account=account,
+        )
+        usage = allocation_usage(scoped)
         reserved = subprocess.check_output(
             ["squeue", "-u", user, "-h", "-o", "%i"], text=True
         ).strip()
@@ -111,6 +180,7 @@ def main():
             "gpus": args.gpus,
             "minutes": args.minutes,
             "usage_before": usage,
+            "nonproject_accounting_exclusions": exclusions,
             "command_hash": digest(command),
         }
         ledger["submissions"].append(entry)

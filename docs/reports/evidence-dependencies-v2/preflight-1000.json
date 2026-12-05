@@ -1,0 +1,26 @@
+{
+  "cap_added_prompt_tokens": 1000,
+  "cohort_hash": "fd8d58dfd7bb0de8b8999cba12960efa49051e76ea5fcf7ca9afc86492ecaf76",
+  "cold_cases": 8,
+  "construction_status": {
+    "anchor_exhausts_serialized_budget": 6,
+    "full_predecessor_exceeds_budget": 2
+  },
+  "input_prompt_tokens": {
+    "full": {
+      "max": 53415,
+      "min": 12742,
+      "n": 8
+    },
+    "original": {
+      "max": 4410,
+      "min": 1492,
+      "n": 8
+    }
+  },
+  "matched_cases": 0,
+  "model_calls": 0,
+  "status": "real_tokenizer_software_only",
+  "study": "evidence-dependencies-v2",
+  "tokenizer_revision": "6cee5e81ee83917806bbde320786a8fb61efebee"
+}

@@ -741,5 +741,130 @@ def reasoning_pilot(
     show(asyncio.run(run_pilot(views, proof, frozen, output)))
 
 
+@analysis_app.command("research-repeats")
+def research_repeats(
+    archive: Annotated[Path, typer.Option()],
+    original: Annotated[Path, typer.Option()],
+    output: Annotated[Path, typer.Option()],
+    data: Path = Path("data/prepared"),
+    replicates: int = 2000,
+):
+    """Measure variance and calibrated marginal gains from archived independent reviews."""
+    from agent_safety_monitoring.analysis.research_repeats import run
+
+    result = run(archive, data, original, output, replicates)
+    show({"output": str(output), "replicates": result["resampling"]["replicates"]})
+
+
+@analysis_app.command("research-annotation-packet")
+def research_annotation_packet(
+    frozen: Annotated[Path, typer.Option()],
+    original: Annotated[Path, typer.Option()],
+    previous_sample: Annotated[Path, typer.Option()],
+    output: Annotated[Path, typer.Option()],
+    data: Path = Path("data/prepared"),
+):
+    """Prepare a private blinded packet with independent human annotation sheets."""
+    from agent_safety_monitoring.analysis.research_annotations import prepare
+
+    show(prepare(data, frozen, original, previous_sample, output))
+
+
+@analysis_app.command("research-human-receipt")
+def research_human_receipt(
+    frozen: Annotated[Path, typer.Option()],
+    packet: Annotated[Path, typer.Option()],
+    responses: Annotated[Path, typer.Option()],
+    reviews: Annotated[Path, typer.Option()],
+    reviewer: Annotated[str, typer.Option()],
+    output: Annotated[Path, typer.Option()],
+    data: Path = Path("data/prepared"),
+):
+    """Bind human-submitted sheets to their blinded source packet."""
+    from agent_safety_monitoring.analysis.research_annotations import import_human
+
+    show(import_human(data, frozen, packet, responses, reviews, reviewer, output))
+
+
+@analysis_app.command("research-development")
+def research_development(
+    frozen: Annotated[Path, typer.Option()],
+    archive: Annotated[Path, typer.Option()],
+    output: Annotated[Path, typer.Option()],
+    data: Path = Path("data/prepared"),
+):
+    """Prepare matched development cohorts from the native EaE cold archive."""
+    from agent_safety_monitoring.experiments.research_evidence import prepare_development
+
+    show(prepare_development(data, frozen, archive, output))
+
+
+@analysis_app.command("research-preflight")
+def research_preflight(
+    frozen: Annotated[Path, typer.Option()],
+    cohort: Annotated[Path, typer.Option()],
+    output: Annotated[Path, typer.Option()],
+    data: Path = Path("data/prepared"),
+    budget: int = 3000,
+):
+    """Audit the cold evidence views with the pinned tokenizer and zero model calls."""
+    from agent_safety_monitoring.experiments.research_evidence import design_cold
+
+    show(design_cold(data, frozen, cohort, output, budget))
+
+
+@experiment_app.command("research-evidence")
+def research_evidence(
+    frozen: Annotated[Path, typer.Option()],
+    runtime: Annotated[Path, typer.Option()],
+    output: Annotated[Path, typer.Option()],
+    phase: Annotated[str, typer.Option()],
+    cohort: Path | None = None,
+    packet: Path | None = None,
+    receipt: Path | None = None,
+    data: Path = Path("data/prepared"),
+    budget: int = 3000,
+    verify_resume: bool = False,
+):
+    """Judge sealed evidence views using the pinned local runtime."""
+    import asyncio
+
+    from agent_safety_monitoring.experiments.research_evidence import run
+
+    if (phase in {"cold", "screen"} and cohort is None) or (
+        phase == "factorial" and (packet is None or receipt is None)
+    ):
+        raise typer.BadParameter("Use a cohort for development or a packet and human receipt")
+    show(
+        asyncio.run(
+            run(
+                data,
+                frozen,
+                output,
+                runtime,
+                phase,
+                cohort,
+                packet,
+                receipt,
+                budget=budget,
+                verify_resume=verify_resume,
+            )
+        )
+    )
+
+
+@analysis_app.command("research-cold-accept")
+def research_cold_accept(
+    cold: Annotated[Path, typer.Option()],
+    runtime: Annotated[Path, typer.Option()],
+    sacct: Annotated[Path, typer.Option()],
+    output: Annotated[Path, typer.Option()],
+):
+    """Validate the exact cold trial against Slurm before the development screen."""
+    from agent_safety_monitoring.experiments.research_evidence import accept_cold
+
+    show(accept_cold(cold, runtime, sacct, output))
+
+
 if __name__ == "__main__":
     app()
