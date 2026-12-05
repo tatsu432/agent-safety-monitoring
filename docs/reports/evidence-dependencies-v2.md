@@ -110,7 +110,9 @@ changes sufficiency and that the same added noise appears in both high-noise arm
 ![Persistent misses and evidence construction coverage](evidence-dependencies-v2/persistent-errors-and-evidence-coverage.png)
 
 Across two complete task pairs, dependency preservation had the same concordance
-as local expansion and 0.25 lower concordance than random expansion. Random
+as local expansion and 0.25 lower concordance than random expansion. The interval for dependency minus random is [-0.50, 0.00] and the interval for
+dependency minus local is [0.00, 0.00]. These task-bootstrap intervals reflect
+only two paired tasks and cannot quantify the wider population uncertainty. Random
 additions have not been independently reviewed for relevance. The allocation used
 458 H200-seconds, including 116 seconds of startup. Archived extractions were
 reused. [Cold aggregate](evidence-dependencies-v2/cold-summary.json)
