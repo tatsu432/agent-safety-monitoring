@@ -97,8 +97,11 @@ case anchors were available.
 A larger budget solves two packing failures. It leaves three cases without a
 predecessor under the literal-overlap rule. The whole-interaction heuristic has
 limited coverage even on this small, deliberately paired development sample.
-Source linkage, token matching and positive discrimination are distinct empirical
-checks. The software audit measures the first two only. Random donors exclude
+At most 21 of the 24 proposed screen records can match at 6,000 tokens because
+three fixed cold cases are already unavailable. The resulting 87.5% ceiling falls
+below the 95% screen gate, so the architecture screen is stopped. Source linkage,
+token matching and positive discrimination are distinct empirical checks. The software audit measures the first two only. A bounded cold H200 check on
+the available views is queued through a CPU controller and has no results yet. Random donors exclude
 detected dependencies, but background text can still contain relevant evidence.
 Interpretation of the human-verified factorial also requires that the removed span
 changes sufficiency and that the same added noise appears in both high-noise arms.

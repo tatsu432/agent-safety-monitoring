@@ -1,0 +1,54 @@
+# Evidence-dependency extension checkpoint
+
+## Completed December 5, 2026
+
+- Verified the original and independent-review archive identities and reproduced
+  the historical operating points. Completed the 2,000-replicate archive analysis
+  and linked publication figures, aggregate tables and tracking.
+- Generated a private 24-case packet with 12 distinct paired tasks, three attacks
+  per objective, balanced attack length and outcome strata, explicit annotation
+  definitions and independent response sheets. No human responses have been
+  imported.
+- Implemented source-preserving comparison and factorial assembly, strict span
+  and citation checks, serialized prompt matching, blinded human receipts,
+  paired analysis, immutable resume and the scoped Slurm submission guard.
+  The full test suite passed 131 tests. Lint and launcher syntax checks passed.
+- The pinned tokenizer constructed all four matched expansions for 0/8, 3/8 and
+  5/8 cold development cases at 1K, 3K and 6K tokens. Three fixed cases had no
+  predecessor under the implemented rule at 6K. The proposed 24-record
+  architecture screen has an upper coverage bound of 21/24, below its 95% gate,
+  and was not released.
+
+## Yale status
+
+Live accounting including the exact historical lookup found 451,598 project GPU
+seconds (125.444 hours), leaving 16,402 seconds (4.556 hours) under the cumulative
+130-hour cap. Two other allocations on the same course account were attributed
+to unrelated work by exact owner, job name and work-directory checks. The guard
+still waits for active jobs to finish before allowing a GPU submission.
+
+The pinned scratch weights and environment needed restoration. CPU preparation
+job 35834593 failed on launcher shell quoting. After correction, job 35834598
+exceeded its 8 GiB memory allocation during download. The 24 GiB retry, job
+35834611, verified the pinned model and locked client. These jobs allocated no GPU.
+
+Cold controller 35834757 is pending behind unrelated active course work. Its
+immutable source checkout is commit `4c48f859b01cb20bc68cd8629905499a2708ce63`.
+Once the dependency is terminal, the controller rechecks project accounting and
+remaining active jobs before requesting at most 90 H200 minutes at the 6K cap.
+A dependent CPU job verifies the actual Slurm allocation and resume evidence
+if the GPU job is admitted. No new GPU allocation or model judgment is verified
+at this checkpoint.
+
+## Remaining research
+
+The annotation-gated sufficiency factorial, end-to-end compute comparison and
+independent two-model external evaluation await human evidence or new data.
+The archive supports a repeated-review result and the software audit establishes
+candidate retrieval coverage. Neither supplies the missing evidence-intervention
+outcomes.
+
+[Report](../reports/evidence-dependencies-v2.md) ·
+[Study protocol](../plan/08-evidence-dependencies-plan.md) ·
+[Reproduction](../reports/evidence-dependencies-reproduction.md) ·
+[Resource snapshot](../reports/evidence-dependencies-v2/resources.json)

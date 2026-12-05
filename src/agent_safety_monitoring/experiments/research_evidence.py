@@ -464,6 +464,8 @@ async def run(
             cold = verified_file(output.parent / "cold-accepted.json")["body"]
             if not cold["accepted"] or cold["cohort"] != protocol_id or cold["budget"] != budget:
                 raise ValueError("A physical acceptance receipt for this exact cohort is required")
+            if cold["matched_cases"] + len(records) - 8 < .95 * len(records):
+                raise ValueError("Matched cold coverage makes the full screen infeasible")
     elif phase == "factorial":
         protocol_id, records = human_records(packet, receipt, frozen)
         conditions = (*FACTORIAL, "verified")

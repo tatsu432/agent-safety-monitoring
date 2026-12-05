@@ -1,0 +1,24 @@
+{
+  "cold_controller": {
+    "cold_gpu_budget_minutes_if_admitted": 90,
+    "job": 35834757,
+    "new_gpu_allocation_verified": false,
+    "selected_added_token_cap": 6000,
+    "state": "PENDING_DEPENDENCY"
+  },
+  "environment_prep_cpu": {
+    "completed": 35834611,
+    "launcher_syntax_failed": 35834593,
+    "out_of_memory": 35834598
+  },
+  "historical_exact_lookup": "32797535",
+  "observed_date": "2026-12-05",
+  "project_allocated_gpu_hours": 125.44388888888889,
+  "project_allocated_gpu_seconds": 451598,
+  "project_cap_gpu_hours": 130,
+  "project_gpu_jobs": 67,
+  "remaining_gpu_hours": 4.556111111111111,
+  "remaining_gpu_seconds": 16402,
+  "separate_account_gpu_jobs": 2,
+  "window_and_lookup_sha256": "5c2f018f44cf3e284f3d390c88da82696fda0cab7c101d2e0f6ca6642c9b11f4"
+}
