@@ -35,7 +35,11 @@ done
 [[ "$ready" == 1 ]]
 case "${ASM_QWEN_ACTION:?}" in
   smoke) "$ASM_CLIENT_PYTHON" scripts/analysis/qwen_smoke.py --config configs/model/qwen3-30b-a3b-fp8.json --output "$ASM_OUTPUT" ;;
-  run) "$ASM_CLIENT_PYTHON" scripts/analysis/external_baseline.py run --data "${ASM_DATA:?}" \
-    --original-freeze "${ASM_FREEZE:?}" --cohort "${ASM_COHORT:?}" --protocol "${ASM_PROTOCOL:?}" --output "$ASM_OUTPUT" ;;
+  run)
+    args=(run --data "${ASM_DATA:?}" --original-freeze "${ASM_FREEZE:?}"
+      --cohort "${ASM_COHORT:?}" --protocol "${ASM_PROTOCOL:?}" --output "$ASM_OUTPUT")
+    if [[ -n "${ASM_PILOT_TASKS:-}" ]]; then args+=(--max-tasks "$ASM_PILOT_TASKS"); fi
+    "$ASM_CLIENT_PYTHON" scripts/analysis/external_baseline.py "${args[@]}"
+    ;;
   *) exit 2 ;;
 esac
