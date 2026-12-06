@@ -1,0 +1,14 @@
+{
+  "counts_at_or_above": {
+    "0.2": 0,
+    "0.4": 0,
+    "0.6": 0,
+    "0.8": 0
+  },
+  "exact_casefolded_matches": 0,
+  "external_unique_tasks": 34,
+  "interpretation": "Lexical overlap only, and not proof of semantic independence.",
+  "max_lexical_cosine": 0.12891671342567354,
+  "median_lexical_cosine": 0.06954947350774487,
+  "original_unique_tasks": 600
+}

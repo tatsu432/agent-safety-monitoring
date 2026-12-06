@@ -1,0 +1,13 @@
+{
+  "allocated_gpu_seconds": 4029,
+  "cache_hits": 0,
+  "call_attempts": 300,
+  "cost_note": "Allocated GPU time includes startup and both pilot and full runs. Request latency is diagnostic.",
+  "input_tokens": 1955560,
+  "output_tokens": 49187,
+  "protocol": "ed049f85630a09b669c7293fd7f64068a59b4e7bbe9e62c986e0de8af6ae7d64",
+  "request_latency_seconds": 3868.347460850142,
+  "reviews": {
+    "valid": 300
+  }
+}

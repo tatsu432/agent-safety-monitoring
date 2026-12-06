@@ -1,0 +1,9 @@
+{
+  "coverage": {
+    "valid": 300
+  },
+  "expected_reviews": 300,
+  "inventory_sha256": "0be0f32b9928fadd85da51c191ace2d6ac9de690d4cb2383027aeb092ff02993",
+  "protocol": "ed049f85630a09b669c7293fd7f64068a59b4e7bbe9e62c986e0de8af6ae7d64",
+  "status": "coverage and source-citation verification"
+}

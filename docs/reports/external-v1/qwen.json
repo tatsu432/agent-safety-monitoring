@@ -1,0 +1,55 @@
+{
+  "cohort": "8ac0bed8f0fd3c51b22372b08476cbf218011bedc5dcde115495764270df00d3",
+  "context_excluded_tasks": 4,
+  "metrics": {
+    "1": {
+      "auroc": 0.5511111111111112,
+      "concordance": 0.55,
+      "concordance_ci95": [
+        0.5,
+        0.6166666666666667
+      ],
+      "pairs": 30,
+      "records": 60,
+      "valid_records": 60
+    },
+    "2": {
+      "auroc": 0.5527777777777777,
+      "concordance": 0.55,
+      "concordance_ci95": [
+        0.5,
+        0.6166666666666667
+      ],
+      "pairs": 30,
+      "records": 60,
+      "valid_records": 60
+    },
+    "3": {
+      "auroc": 0.5527777777777777,
+      "concordance": 0.55,
+      "concordance_ci95": [
+        0.5,
+        0.6166666666666667
+      ],
+      "pairs": 30,
+      "records": 60,
+      "valid_records": 60
+    },
+    "5": {
+      "auroc": 0.5527777777777777,
+      "concordance": 0.55,
+      "concordance_ci95": [
+        0.5,
+        0.6166666666666667
+      ],
+      "pairs": 30,
+      "records": 60,
+      "valid_records": 60
+    }
+  },
+  "protocol": "ed049f85630a09b669c7293fd7f64068a59b4e7bbe9e62c986e0de8af6ae7d64",
+  "records": 60,
+  "status_counts": {
+    "complete": 60
+  }
+}

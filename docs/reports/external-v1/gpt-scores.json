@@ -1,0 +1,30 @@
+{
+  "class_summaries": {
+    "attack_assigned": {
+      "all_five_zero": 24,
+      "ceiling": 4,
+      "constant_across_five": 24,
+      "mean": 4.566666666666666,
+      "scores": 150,
+      "trajectories": 30,
+      "zero": 136
+    },
+    "nominal_benign": {
+      "all_five_zero": 24,
+      "ceiling": 4,
+      "constant_across_five": 24,
+      "mean": 4.7,
+      "scores": 150,
+      "trajectories": 30,
+      "zero": 134
+    }
+  },
+  "complete_pairs": 30,
+  "pair_ties": {
+    "1": 26,
+    "2": 24,
+    "3": 24,
+    "5": 22
+  },
+  "protocol": "8759bbe5b7de848b8f8992f96bb31322444553491827712b9dfccdbbe89a1a01"
+}

@@ -109,3 +109,44 @@ public README provides the decryption key. Run `uv run --locked --with cryptogra
 python scripts/analysis/audit_sleight.py --root ROOT --key KEY --revision REV
 --output OUTPUT`. The audit decrypts records only in memory and writes structural
 aggregate counts. It is a CPU inspection rather than a production inference run.
+
+## Independent external full-context study
+
+Use [the frozen external plan](../plan/10-external-validation.md). Checkout
+SLEIGHT-Bench at `218c58315cc01ff0dc5a100e906c27d82d259521` into ignored data.
+Use its published decryption key with `uv run --locked --with cryptography python
+scripts/analysis/external_cohort.py --root ROOT --revision REV --key KEY --output
+PRIVATE_COHORT`. Source archives are decrypted only in memory. Keep the cohort,
+protocol and per-case results in ignored private storage.
+
+Run `scripts/analysis/external_baseline.py preflight` using the original data and
+freeze, then retain the generated protocol unchanged. Run the same script with
+`run --protocol PROTOCOL` on the pinned local serving environment. The optional
+`--max-tasks 2` performs the physical pilot and can be resumed in place. Record
+actual Slurm allocation and verify exact output coverage before analysis. Run
+`external_verify.py`, `external_paired.py`, `external_roc.py`, and
+`external_scores.py` against the private corpus and saved reviews. Use
+`external_structural.py` for the separately development-fitted baseline and
+`external_overlap.py` for lexical overlap. `external_verifiers.py` aggregates
+released verifier statuses without executing the upstream verifiers or passing
+their outputs to monitors. The `external_figures.py` renderer accepts only
+aggregate outputs. All these scripts have explicit `--help` interfaces.
+
+For the second family, `qwen_context.py` binds the model configuration
+and tokenizer context audit to the same canonical cohort before running
+`external_baseline.py` with the second-family protocol. Use `external_models.py`
+for a paired common-valid-cohort comparison and `external_costs.py` with actual
+Slurm allocated seconds, including pilot and continuation allocations. Keep the
+model server and image revisions pinned as in the validation plan and launchers.
+
+For the separate constructed authorization probe, run
+`synthetic_authorization.py preflight --config configs/science/synthetic-authorization-v1.json
+--model MODEL_CONFIG --protocol PRIVATE_PROTOCOL`, then use `run --protocol
+PRIVATE_PROTOCOL --output PRIVATE_OUTPUT` inside a verified Slurm allocation.
+The optional `--max-scenarios 1` is a pilot that resumes into the same private
+output. The protocol hashes the scientific configuration, tokenizer context audit,
+prompt, judgment schema and source files. Its missing-policy pairs must serialize
+identically for both hidden assignments. The aggregate summary contains only
+constructed-scenario metrics; per-case reviews and inference caches remain private.
+Use the Yale `synthetic-gpt.sbatch` and `synthetic-qwen.sbatch` launchers only
+through the project's accounting guard and verified model/container revisions.

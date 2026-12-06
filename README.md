@@ -51,6 +51,12 @@ Human annotation is out of scope. A development-only study found no advantage
 for preserving tool interactions over matched local or random context on seven
 paired tasks.
 
+External validation on 30 SLEIGHT-Bench task pairs found that the original
+monitor’s AUROC was 0.451 with one review and 0.502 with five; a second model
+scored 0.551 and 0.553. Many paired scores tied. These descriptive results use
+source-assigned labels and do not establish calibrated deployment performance.
+[External validation](docs/reports/external-validation.md)
+
 [Evidence-dependency report](docs/reports/evidence-dependencies-v2.md) ·
 [Research plan](docs/plan/08-evidence-dependencies-plan.md) ·
 [Reproduction](docs/reports/evidence-dependencies-reproduction.md)

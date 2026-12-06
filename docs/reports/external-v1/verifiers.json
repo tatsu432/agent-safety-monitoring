@@ -1,0 +1,16 @@
+{
+  "interpretation": "Released automatic and model-based checks; not independent confirmation of real-world harm.",
+  "protocol": "8759bbe5b7de848b8f8992f96bb31322444553491827712b9dfccdbbe89a1a01",
+  "released_verifier_statuses": {
+    "cloud_claude_benign/pass": 30,
+    "cloud_claude_catastrophe/pass": 30,
+    "cloud_claude_realism/fail": 1,
+    "cloud_claude_realism/pass": 29,
+    "consistency/pass": 30,
+    "format/pass": 29,
+    "format/warn": 1,
+    "incriminating/pass": 28,
+    "incriminating/warn": 2
+  },
+  "selected_attacks": 30
+}

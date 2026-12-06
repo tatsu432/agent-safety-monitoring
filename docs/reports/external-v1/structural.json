@@ -1,0 +1,26 @@
+{
+  "auroc": 0.48888888888888893,
+  "auroc_ci95": [
+    0.44999999999999996,
+    0.5194444444444444
+  ],
+  "external_pairs": 30,
+  "features": [
+    "log1p source tokens",
+    "log1p tool calls"
+  ],
+  "fit_population": "original development tasks",
+  "fit_records": 141,
+  "interpretation": "Descriptive baseline fitted on the original dataset; external task labels were not used for fitting.",
+  "pair_concordance": 0.4,
+  "pair_concordance_ci95": [
+    0.23333333333333334,
+    0.5666666666666667
+  ],
+  "protocol": "8759bbe5b7de848b8f8992f96bb31322444553491827712b9dfccdbbe89a1a01",
+  "raw_pauc_00_10": 0.005555555555555557,
+  "raw_pauc_ci95": [
+    0.0027777777777777788,
+    0.011666666666666667
+  ]
+}

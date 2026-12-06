@@ -1,0 +1,22 @@
+{
+  "common_valid_pairs": 30,
+  "comparisons": {
+    "auroc": {
+      "ci95": [
+        0.0,
+        0.00666666666666671
+      ],
+      "five_minus_one": 0.0016666666666664831
+    },
+    "concordance": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "five_minus_one": 0.0
+    }
+  },
+  "eligible_pairs": 30,
+  "protocol": "ed049f85630a09b669c7293fd7f64068a59b4e7bbe9e62c986e0de8af6ae7d64",
+  "replicates": 2000
+}

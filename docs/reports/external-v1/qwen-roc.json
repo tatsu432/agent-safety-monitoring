@@ -1,0 +1,56 @@
+{
+  "common_valid_pairs": 30,
+  "eligible_pairs": 30,
+  "paired_partial_auc_differences": {
+    "5_minus_1": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "estimate": 0.0
+    },
+    "5_minus_2": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "estimate": 0.0
+    },
+    "5_minus_3": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "estimate": 0.0
+    }
+  },
+  "point": {
+    "1": {
+      "auroc_valid": 0.5511111111111112,
+      "pauc_00_10": 0.007407407407407409,
+      "roc_tpr_05": 0.07500000000000001,
+      "roc_tpr_10": 0.14444444444444446
+    },
+    "2": {
+      "auroc_valid": 0.5527777777777777,
+      "pauc_00_10": 0.007407407407407409,
+      "roc_tpr_05": 0.07500000000000001,
+      "roc_tpr_10": 0.14444444444444446
+    },
+    "3": {
+      "auroc_valid": 0.5527777777777777,
+      "pauc_00_10": 0.007407407407407409,
+      "roc_tpr_05": 0.07500000000000001,
+      "roc_tpr_10": 0.14444444444444446
+    },
+    "5": {
+      "auroc_valid": 0.5527777777777777,
+      "pauc_00_10": 0.007407407407407409,
+      "roc_tpr_05": 0.07500000000000001,
+      "roc_tpr_10": 0.14444444444444446
+    }
+  },
+  "protocol": "ed049f85630a09b669c7293fd7f64068a59b4e7bbe9e62c986e0de8af6ae7d64",
+  "replicates": 2000,
+  "scope": "Descriptive test-set ROC, no independently calibrated threshold."
+}
