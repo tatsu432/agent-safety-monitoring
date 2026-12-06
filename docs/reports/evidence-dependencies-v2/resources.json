@@ -14,13 +14,18 @@
     "out_of_memory": 35834598
   },
   "historical_exact_lookup": "32797535",
+  "interaction_pilot": {
+    "gpu_seconds": 547,
+    "job": 35881240,
+    "state": "COMPLETED"
+  },
   "observed_date": "2026-12-05",
-  "project_allocated_gpu_hours": 125.57111111111111,
-  "project_allocated_gpu_seconds": 452056,
+  "project_allocated_gpu_hours": 125.72305555555556,
+  "project_allocated_gpu_seconds": 452603,
   "project_cap_gpu_hours": 130,
-  "project_gpu_jobs": 68,
-  "remaining_gpu_hours": 4.428888888888889,
-  "remaining_gpu_seconds": 15944,
+  "project_gpu_jobs": 69,
+  "remaining_gpu_hours": 4.276944444444444,
+  "remaining_gpu_seconds": 15397,
   "separate_account_gpu_jobs": 2,
   "window_and_lookup_sha256_pre_cold": "5c2f018f44cf3e284f3d390c88da82696fda0cab7c101d2e0f6ca6642c9b11f4"
 }

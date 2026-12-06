@@ -110,7 +110,7 @@ async def run(data, freeze, cohort, output):
         finally:
             await backend.close()
         rows = [r for r in records if r["uid"] in results]
-        # Reuse the paired task comparison machinery with interaction named as the treatment.
+        # Reuse the paired comparison machinery; dependency is an alias, not a separate method.
         for value in results.values():
             value["dependency"] = value["interaction"]
         summary = summarize(

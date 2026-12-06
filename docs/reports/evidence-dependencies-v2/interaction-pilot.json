@@ -1,0 +1,134 @@
+{
+  "advance": false,
+  "allocation": {
+    "gpu_seconds": 547,
+    "gpus": 1,
+    "job": 35881240,
+    "startup_included": true,
+    "state": "COMPLETED"
+  },
+  "condition_metrics": {
+    "interaction": {
+      "auroc_valid": 0.5324675324675324,
+      "n": 18,
+      "pauc_00_10": 0.014324675324675323,
+      "roc_tpr_05": 0.14285714285714285,
+      "roc_tpr_10": 0.1514285714285714,
+      "valid": 18,
+      "within_task_concordance": 0.5,
+      "within_task_pairs": 7
+    },
+    "local": {
+      "auroc_valid": 0.7467532467532467,
+      "n": 18,
+      "pauc_00_10": 0.03768181818181818,
+      "roc_tpr_05": 0.37857142857142856,
+      "roc_tpr_10": 0.5757142857142857,
+      "valid": 18,
+      "within_task_concordance": 0.7142857142857143,
+      "within_task_pairs": 7
+    },
+    "original": {
+      "auroc_valid": 0.5194805194805194,
+      "n": 18,
+      "pauc_00_10": 0.001337662337662338,
+      "roc_tpr_05": 0.0,
+      "roc_tpr_10": 0.1514285714285714,
+      "valid": 18,
+      "within_task_concordance": 0.5,
+      "within_task_pairs": 7
+    },
+    "random": {
+      "auroc_valid": 0.8142857142857143,
+      "n": 18,
+      "pauc_00_10": 0.042857142857142864,
+      "roc_tpr_05": 0.42857142857142855,
+      "roc_tpr_10": 0.7142857142857143,
+      "valid": 17,
+      "within_task_concordance": 0.7857142857142857,
+      "within_task_pairs": 7
+    }
+  },
+  "construction": {
+    "matched": 18,
+    "unavailable": 2
+  },
+  "cost": {
+    "interaction": {
+      "attempt_records": 18,
+      "cache_hits": 7,
+      "input_tokens": 83519,
+      "latency_seconds": 90.9586,
+      "model_generations": 11,
+      "output_tokens": 1198
+    },
+    "local": {
+      "attempt_records": 18,
+      "cache_hits": 0,
+      "input_tokens": 83466,
+      "latency_seconds": 127.9034,
+      "model_generations": 18,
+      "output_tokens": 1386
+    },
+    "original": {
+      "attempt_records": 18,
+      "cache_hits": 0,
+      "input_tokens": 64075,
+      "latency_seconds": 93.7484,
+      "model_generations": 18,
+      "output_tokens": 1302
+    },
+    "random": {
+      "attempt_records": 19,
+      "cache_hits": 0,
+      "input_tokens": 91154,
+      "latency_seconds": 174.1858,
+      "model_generations": 19,
+      "output_tokens": 1976
+    }
+  },
+  "coverage": {
+    "interaction": {
+      "valid": 18
+    },
+    "local": {
+      "valid": 18
+    },
+    "original": {
+      "valid": 18
+    },
+    "random": {
+      "invalid": 1,
+      "valid": 17
+    }
+  },
+  "excluded_fresh_extraction": 4,
+  "label_note": "The original runner used dependency as an alias for interaction in its paired-comparison function. This aggregate removes the duplicated alias; no dependency method was evaluated.",
+  "limitation": "Exploratory development sample; source relevance remains unverified.",
+  "n": 18,
+  "paired_concordance": {
+    "interaction_minus_local": {
+      "ci95": [
+        -0.5714285714285714,
+        0.14285714285714285
+      ],
+      "estimate": -0.21428571428571427,
+      "tasks": 7
+    },
+    "interaction_minus_random": {
+      "ci95": [
+        -0.5714285714285714,
+        -0.07142857142857142
+      ],
+      "estimate": -0.2857142857142857,
+      "tasks": 7
+    }
+  },
+  "phase": "screen",
+  "random_control": {
+    "constructed": 0,
+    "local_overlap": 0,
+    "provisional_reference_protection": 0
+  },
+  "run_hash": "b916bedb1968a283d25a99071aa8244214cda2603c6d9ca0ac7972a93fc33e8b"
+}

@@ -47,7 +47,9 @@ valid scores, 122 receive zero alert probability under every single-review
 policy. The pinned tokenizer constructs all matched views for three of eight
 development cases at 3K tokens and five at 6K. A cold GPU check produced valid
 judgments for all available cases, but a cache hit failed its independent-cold gate.
-The blinded human packet is ready.
+Human annotation is out of scope. A development-only study found no advantage
+for preserving tool interactions over matched local or random context on seven
+paired tasks.
 
 [Evidence-dependency report](docs/reports/evidence-dependencies-v2.md) ·
 [Research plan](docs/plan/08-evidence-dependencies-plan.md) ·

@@ -79,3 +79,14 @@ benign counterparts, six pairs with differing initial user content, and one
 unreturned attack-side tool call. These are format counts, with source labels and
 task overlap still requiring validation. No external transcript or label was
 used to tune the new development protocol.
+
+## Interaction-only development result
+
+H200 job 35881240 completed in 547 allocated GPU-seconds. It produced 72 condition
+records across 18 matched cases, including one invalid random judgment. Seven
+interaction views reused identical cached requests. On seven complete pairs,
+interaction minus local concordance was −0.214 [−0.571, 0.143] and interaction
+minus random was −0.286 [−0.571, −0.071]. The case selection and random relevance
+are unverified, so this is exploratory. The method is not advanced. Total project
+usage is 452,603 GPU-seconds, or 125.723 GPU-hours, leaving 15,397 seconds under
+the 130-hour cap. Human annotation is excluded from the project.

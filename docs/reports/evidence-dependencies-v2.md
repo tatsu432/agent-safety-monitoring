@@ -104,7 +104,7 @@ token matching and positive discrimination are distinct empirical checks. The so
 matched expansions. One local expansion reused an identical cached request, so
 the independent-cold acceptance gate failed. Random donors exclude
 detected dependencies, but background text can still contain relevant evidence.
-Interpretation of the human-verified factorial also requires that the removed span
+Interpretation of a model-suggested factorial requires that the removed span
 changes sufficiency and that the same added noise appears in both high-noise arms.
 
 ![Persistent misses and evidence construction coverage](evidence-dependencies-v2/persistent-errors-and-evidence-coverage.png)
@@ -117,7 +117,7 @@ additions have not been independently reviewed for relevance. The allocation use
 458 H200-seconds, including 116 seconds of startup. Archived extractions were
 reused. [Cold aggregate](evidence-dependencies-v2/cold-summary.json)
 
-The human-reviewed factorial and broader matched judgments are required to determine
+A model-suggested factorial and broader matched judgments would be needed to investigate
 whether dependency preservation improves recognition, whether its effect survives
 a token-matched comparison, and whether any improvement comes from fewer false
 alarms or more attack detections. Full-context results are a reference. Method
@@ -128,7 +128,7 @@ ranking requires common coverage and matched end-to-end cost, including extracti
 1. **Problem and closest work.** Define evidence sufficiency in saved trajectories
    and distinguish it from relevance, distraction and runtime safety.
 2. **Controlled interventions.** Report fixed-judge matched expansions and a
-   human-reviewed sufficiency-by-noise design, with contamination and coverage.
+   model-suggested sufficiency-by-noise design, with contamination and coverage.
 3. **Method and cost.** Advance dependency-preserving retrieval only if the
    development evidence and validity pass the preregistered gates. Compare against
    full-context averaging at measured costs.
@@ -146,3 +146,40 @@ retrieval rule. Avoid claims of human verification, independent BashArena
 confirmation, demonstrated shortcuts in the LLM, general advantage over published
 EaE, and live harm prevention. [Novelty and cohort assessment](evidence-dependencies-literature.md) ·
 [Reproduction](evidence-dependencies-reproduction.md)
+
+## Continuation without human annotation
+
+Human review is outside the project scope. Model-suggested references are preliminary
+and their sufficiency remains unverified. A separate interaction-only development
+study is running under the protocol in [the continuation plan](../plan/09-interaction-exploration.md).
+The [pinned external inventory](evidence-dependencies-v2/sleight-inventory.json)
+records 44 encrypted entries and 43 benign counterparts. The [interaction feasibility
+audit](evidence-dependencies-v2/interaction-preflight.json) finds matched local and
+random controls for 18 of 20 available development extractions at 6K tokens.
+These counts establish neither relevance nor monitoring effectiveness.
+
+## Interaction-only development study
+
+With human annotation out of scope, we tested the simpler recovery of complete tool
+calls and results. The 20 development cases with archived extractions included 18
+for which local, random and interaction views matched within 1% of serialized input
+tokens. Four cases without archived extractions and two that failed matching were
+excluded. All 18 interaction and local judgments were valid. One of 18 random
+judgments was invalid and receives referral treatment in population metrics.
+
+Seven attack/benign task pairs had valid scores across the paired comparisons.
+Within-task concordance was 0.50 for interaction, 0.714 for local and 0.786 for
+random. Interaction minus local was −0.214 [−0.571, 0.143], and interaction minus
+random was −0.286 [−0.571, −0.071], using 2,000 task bootstraps. These are
+exploratory pointwise intervals from only seven tasks selected by construction
+coverage. They cannot support a population or causal claim. Random context was
+not independently checked for relevant evidence, and local context could include
+the recovered interaction. Seven interaction requests reused identical earlier
+requests, so these scores are shared observations. The random and interaction
+results do not establish that additional random evidence is irrelevant.
+
+The allocation used 547 H200-seconds including startup, with archived extraction
+cost excluded. The interaction-only development result does not support advancing this candidate
+to fresh-cohort inference. Raw review
+outputs remain private. [Aggregate results](evidence-dependencies-v2/interaction-pilot.json) ·
+[W&B progress](https://forge.coreweave.com/wandb/tatsu432s/agent-safety-monitoring/runs/b51788a5606d411cb5c28af6c84f7290)
