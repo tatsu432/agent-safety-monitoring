@@ -88,3 +88,24 @@ independent model startup, retries, longer inputs or any fresh extraction. Reser
 families. A larger low-FPR calibration study requires a separate power and cost
 calculation. Allow roughly 3–6 annotation hours per reviewer for the first 24 cases
 and two passes.
+
+## No-human continuation
+
+The new [development protocol](../plan/09-interaction-exploration.md) uses the
+original data, freeze and private development cohort. Run
+`scripts/analysis/interaction_preflight.py` with `--data`, `--freeze`, `--cohort`
+and `--output` to reproduce token construction coverage. The Yale launcher
+`scripts/yale/interaction-pilot.sbatch` produced the development-only results in
+H200 job 35881240. `random-context-review.sbatch` produced model-suggested
+relevance assessments in job 35882199 using the same cohort and runtime. Run
+`scripts/analysis/random_review_summary.py --root PRIVATE_ROOT --output OUTPUT`
+with the recovered cohort, private judgments and private reviews to reproduce the
+class counts and post-hoc paired sensitivity. The reviewer returns fallible
+model-suggested assessments, and its context and outputs remain private.
+
+For the external format inventory, clone SLEIGHT-Bench at revision
+`218c58315cc01ff0dc5a100e906c27d82d259521` into an ignored data directory. Its
+public README provides the decryption key. Run `uv run --locked --with cryptography
+python scripts/analysis/audit_sleight.py --root ROOT --key KEY --revision REV
+--output OUTPUT`. The audit decrypts records only in memory and writes structural
+aggregate counts. It is a CPU inspection rather than a production inference run.

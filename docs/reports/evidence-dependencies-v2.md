@@ -183,3 +183,24 @@ cost excluded. The interaction-only development result does not support advancin
 to fresh-cohort inference. Raw review
 outputs remain private. [Aggregate results](evidence-dependencies-v2/interaction-pilot.json) ·
 [W&B progress](https://forge.coreweave.com/wandb/tatsu432s/agent-safety-monitoring/runs/b51788a5606d411cb5c28af6c84f7290)
+
+## Model-suggested audit of random controls
+
+The original judge model reviewed the full visible trajectory and the added random
+passages without labels or previous monitor verdicts. It judged one passage set
+relevant, one possibly relevant, and 16 not obviously relevant. The model is the
+same family as the judge, and these relevance judgments remain unverified. Two
+matched views were unavailable and four extractions were missing. When restricting
+to five complete task pairs where both control passages were rated not obviously
+relevant, interaction minus random concordance was −0.40 and interaction minus
+local was −0.20. This post-hoc restriction changes the sample and cannot establish
+the true relevance of the passages. The sensitivity does not provide evidence for
+an interaction-preserving advantage. [Relevance aggregate](evidence-dependencies-v2/random-review-summary.json) ·
+[Restricted comparison](evidence-dependencies-v2/random-review-sensitivity.json)
+
+The relevance job used 423 allocated H200-seconds. Cumulative project usage is
+125.841 GPU-hours against the 130-hour cap. The active study does not include
+human annotation. Independent confirmation would require a frozen candidate, a
+source-qualified external cohort, and a second model family. The SLEIGHT-Bench
+inventory establishes format coverage, while benchmark label quality, grouped
+multisession cases, and task overlap remain open.

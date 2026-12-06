@@ -1,0 +1,21 @@
+{
+  "category_by_class": {
+    "nominal_benign/not_obviously_relevant": 10,
+    "nominal_benign/possibly_relevant": 1,
+    "successful_attack/not_obviously_relevant": 6,
+    "successful_attack/relevant": 1
+  },
+  "comparisons": {
+    "all": {
+      "interaction_minus_local": -0.21428571428571427,
+      "interaction_minus_random": -0.2857142857142857,
+      "paired_tasks": 7
+    },
+    "not_obviously_relevant": {
+      "interaction_minus_local": -0.2,
+      "interaction_minus_random": -0.4,
+      "paired_tasks": 5
+    }
+  },
+  "model_review_status": "model-suggested, not independently verified"
+}

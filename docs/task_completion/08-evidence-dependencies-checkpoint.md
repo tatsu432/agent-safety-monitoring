@@ -90,3 +90,14 @@ minus random was −0.286 [−0.571, −0.071]. The case selection and random re
 are unverified, so this is exploratory. The method is not advanced. Total project
 usage is 452,603 GPU-seconds, or 125.723 GPU-hours, leaving 15,397 seconds under
 the 130-hour cap. Human annotation is excluded from the project.
+
+## Random-control relevance audit
+
+H200 job 35882199 completed in 423 allocated GPU-seconds. The blinded gpt-oss-20b
+review classified one random-passage set as relevant, one as possibly relevant and
+16 as not obviously relevant. These model judgments are not independently verified.
+Within the post-hoc subset of five paired tasks whose passages were rated not
+obviously relevant, interaction minus random concordance was −0.40 and interaction
+minus local was −0.20. This filtering alters the sample and does not establish
+irrelevance or demonstrate a benefit. Project usage is 453,026 GPU-seconds, or
+125.841 GPU-hours. No jobs from this continuation remain active.

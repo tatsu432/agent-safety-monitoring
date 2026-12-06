@@ -1,0 +1,14 @@
+{
+  "counts": {
+    "no_archived_extraction": 4,
+    "not_obviously_relevant": 16,
+    "possibly_relevant": 1,
+    "relevant": 1,
+    "unmatched": 2
+  },
+  "identity": "bd80e4ff575e9488c285191cdc5fb3beb9373108f0f3ebb47fb443c193c90407",
+  "limitation": "Reviewer sees the full observable trajectory without labels or monitor verdicts. Relevance is unverified.",
+  "reference_status": "model-suggested",
+  "reviewer": "gpt-oss-20b",
+  "version": "random-control-review-v1"
+}

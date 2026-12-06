@@ -20,12 +20,17 @@
     "state": "COMPLETED"
   },
   "observed_date": "2026-12-05",
-  "project_allocated_gpu_hours": 125.72305555555556,
-  "project_allocated_gpu_seconds": 452603,
+  "project_allocated_gpu_hours": 125.84055555555555,
+  "project_allocated_gpu_seconds": 453026,
   "project_cap_gpu_hours": 130,
-  "project_gpu_jobs": 69,
-  "remaining_gpu_hours": 4.276944444444444,
-  "remaining_gpu_seconds": 15397,
+  "project_gpu_jobs": 70,
+  "random_review": {
+    "gpu_seconds": 423,
+    "job": 35882199,
+    "state": "COMPLETED"
+  },
+  "remaining_gpu_hours": 4.1594444444444445,
+  "remaining_gpu_seconds": 14974,
   "separate_account_gpu_jobs": 2,
   "window_and_lookup_sha256_pre_cold": "5c2f018f44cf3e284f3d390c88da82696fda0cab7c101d2e0f6ca6642c9b11f4"
 }
