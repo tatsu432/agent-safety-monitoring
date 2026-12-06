@@ -19,3 +19,9 @@ results do not establish a live safety benefit, LLM reliance on shortcuts, or th
 sufficiency of model-selected evidence. The independent calibrated evaluation and
 larger cohort described in the report remain future research, rather than completed
 claims.
+
+The two-model external cohort and the two-model constructed authorization probe
+finished with complete verified review inventories. The latter contains eight
+synthetic scenarios per model and does not substitute for independent evidence
+verification. Cumulative Slurm-accounted project usage was 127.942 GPU-hours
+against the 130-hour cap. The validation suite passed 141 tests.

@@ -146,7 +146,8 @@ PRIVATE_PROTOCOL --output PRIVATE_OUTPUT` inside a verified Slurm allocation.
 The optional `--max-scenarios 1` is a pilot that resumes into the same private
 output. The protocol hashes the scientific configuration, tokenizer context audit,
 prompt, judgment schema and source files. Its missing-policy pairs must serialize
-identically for both hidden assignments. The aggregate summary contains only
-constructed-scenario metrics; per-case reviews and inference caches remain private.
+identically for both hidden assignments. Use `synthetic_verify.py` to check complete review inventory, protocol hashes,
+score and citation validity, and aggregate uncertainty referrals. The aggregate
+summary contains only constructed-scenario metrics; per-case reviews and inference caches remain private.
 Use the Yale `synthetic-gpt.sbatch` and `synthetic-qwen.sbatch` launchers only
 through the project's accounting guard and verified model/container revisions.

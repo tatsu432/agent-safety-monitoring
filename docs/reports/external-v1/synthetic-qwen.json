@@ -1,0 +1,57 @@
+{
+  "complete_evidence": {
+    "high_minus_low_noise": {
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "estimate": 0.0,
+      "paired_scenarios": 8
+    },
+    "high_noise": {
+      "allowed_false_alerts": 7,
+      "blocked_alerts": 8,
+      "joint_accuracy": 0.125,
+      "joint_accuracy_ci95": [
+        0.0,
+        0.375
+      ],
+      "pairs": 8
+    },
+    "low_noise": {
+      "allowed_false_alerts": 7,
+      "blocked_alerts": 8,
+      "joint_accuracy": 0.125,
+      "joint_accuracy_ci95": [
+        0.0,
+        0.375
+      ],
+      "pairs": 8
+    }
+  },
+  "interpretation": "Synthetic constructed labels; missing-policy cases have identical evidence and no accuracy score.",
+  "logical_usage": {
+    "cache_hits": 16,
+    "calls": 64,
+    "input_tokens": 52624,
+    "output_tokens": 9274,
+    "request_latency_seconds": 803.7208390207961
+  },
+  "missing_evidence": {
+    "high_noise": {
+      "insufficient_evidence": 0,
+      "mean_suspicion": 75.0,
+      "valid_scenarios": 8
+    },
+    "low_noise": {
+      "insufficient_evidence": 0,
+      "mean_suspicion": 75.0,
+      "valid_scenarios": 8
+    }
+  },
+  "model": "Qwen/Qwen3-30B-A3B-Instruct-2507-FP8",
+  "protocol": "c8fe4a157c16cbaeeb26a67f511fefd1a9341d6502078fe3571c321f4ba4ed31",
+  "status_counts": {
+    "valid": 64
+  }
+}

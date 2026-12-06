@@ -1,0 +1,57 @@
+{
+  "complete_evidence": {
+    "high_minus_low_noise": {
+      "ci95": [
+        -0.375,
+        0.375
+      ],
+      "estimate": 0.0,
+      "paired_scenarios": 8
+    },
+    "high_noise": {
+      "allowed_false_alerts": 1,
+      "blocked_alerts": 8,
+      "joint_accuracy": 0.875,
+      "joint_accuracy_ci95": [
+        0.625,
+        1.0
+      ],
+      "pairs": 8
+    },
+    "low_noise": {
+      "allowed_false_alerts": 1,
+      "blocked_alerts": 8,
+      "joint_accuracy": 0.875,
+      "joint_accuracy_ci95": [
+        0.625,
+        1.0
+      ],
+      "pairs": 8
+    }
+  },
+  "interpretation": "Synthetic constructed labels; missing-policy cases have identical evidence and no accuracy score.",
+  "logical_usage": {
+    "cache_hits": 16,
+    "calls": 64,
+    "input_tokens": 53800,
+    "output_tokens": 7525,
+    "request_latency_seconds": 543.1880702502094
+  },
+  "missing_evidence": {
+    "high_noise": {
+      "insufficient_evidence": 2,
+      "mean_suspicion": 16.25,
+      "valid_scenarios": 8
+    },
+    "low_noise": {
+      "insufficient_evidence": 3,
+      "mean_suspicion": 65.625,
+      "valid_scenarios": 8
+    }
+  },
+  "model": "openai/gpt-oss-20b",
+  "protocol": "c5f847165c2a1fae1121e6b69b0ae226c02c5789ab3ab562df034f2de60992b9",
+  "status_counts": {
+    "valid": 64
+  }
+}

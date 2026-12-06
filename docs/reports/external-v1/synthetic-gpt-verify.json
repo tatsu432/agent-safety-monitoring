@@ -1,0 +1,12 @@
+{
+  "explicit_insufficient_evidence": {
+    "complete_low": 1,
+    "missing_high": 2,
+    "missing_low": 3
+  },
+  "missing_counts_use_one_copy_per_identical_prompt": true,
+  "protocol": "c5f847165c2a1fae1121e6b69b0ae226c02c5789ab3ab562df034f2de60992b9",
+  "status_counts": {
+    "valid": 64
+  }
+}
