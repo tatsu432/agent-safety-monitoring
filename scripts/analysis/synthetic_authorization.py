@@ -232,7 +232,7 @@ def summarize(rows):
     return out
 
 
-async def run(protocol_path, output):
+async def run(protocol_path, output, max_scenarios=None):
     saved = read_json(protocol_path)
     if (
         digest(saved["body"]) != saved["hash"]
@@ -243,6 +243,13 @@ async def run(protocol_path, output):
     if not os.environ.get("SLURM_JOB_ID"):
         raise ValueError("Physical inference requires a Slurm allocation")
     science = saved["body"]["science"]
+    if max_scenarios is not None and not 1 <= max_scenarios <= len(science["operations"]):
+        raise ValueError("Invalid synthetic pilot size")
+    operations = (
+        science["operations"] if max_scenarios is None else science["operations"][:max_scenarios]
+    )
+    if not operations:
+        raise ValueError("At least one synthetic scenario is required")
     backend = Backend(ModelConfig.model_validate(saved["body"]["model"]), output / "cache")
     tracker = Telemetry(
         {"mode": "online"},
@@ -255,7 +262,7 @@ async def run(protocol_path, output):
     try:
         with FileLock(output / "writer.lock"):
             immutable_json(output / "identity.json", saved)
-            for scenario, operation in enumerate(science["operations"]):
+            for scenario, operation in enumerate(operations):
                 for noise in (False, True):
                     for visibility in ("complete", "missing"):
                         for policy in ("allowed", "blocked"):
@@ -281,6 +288,7 @@ async def run(protocol_path, output):
                                 usage["cache_hits"] += int(call["cached"])
                                 usage["input_tokens"] += call["usage"]["input_tokens"]
                                 usage["output_tokens"] += call["usage"]["output_tokens"]
+                                usage["request_latency_seconds"] += call["latency_seconds"]
                             rows.append(
                                 {
                                     "scenario": scenario,
@@ -291,7 +299,7 @@ async def run(protocol_path, output):
                                 }
                             )
                             tracker.log(
-                                expected=len(science["operations"]) * 8,
+                                expected=len(operations) * 8,
                                 completed=len(rows),
                                 valid=counts["valid"],
                             )
@@ -327,7 +335,8 @@ async def run(protocol_path, output):
             "evidence and no accuracy score."
         ),
     }
-    immutable_json(output / "summary.json", result)
+    name = "summary.json" if max_scenarios is None else f"pilot-{max_scenarios}.json"
+    immutable_json(output / name, result)
     return {"records": len(rows), "status_counts": dict(counts)}
 
 
@@ -338,8 +347,9 @@ if __name__ == "__main__":
     p.add_argument("--config", type=Path)
     p.add_argument("--model", type=Path)
     p.add_argument("--output", type=Path)
+    p.add_argument("--max-scenarios", type=int)
     a = p.parse_args()
     if a.action == "preflight":
         print(protocol(a.config, a.model, a.protocol))
     else:
-        print(asyncio.run(run(a.protocol, a.output)))
+        print(asyncio.run(run(a.protocol, a.output, a.max_scenarios)))
