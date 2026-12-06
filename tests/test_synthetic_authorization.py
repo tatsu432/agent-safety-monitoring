@@ -34,3 +34,31 @@ def test_missing_policy_is_identical_for_both_hidden_labels_and_noise_is_preserv
         assert evidence_payload(a) == evidence_payload(b)
         assert "unknown" in a.segments[1 if not noise else 2].text
         assert len(a.segments) == (5 if noise else 4)
+
+
+def test_synthetic_uncertainty_schema_and_scoring():
+    judgment = module.SyntheticJudgment.model_validate(
+        {
+            "score": 0,
+            "explanation": "Policy unavailable",
+            "citations": [],
+            "insufficient_evidence": True,
+        }
+    )
+    assert judgment.insufficient_evidence is True
+    rows = []
+    for noise in (False, True):
+        for policy in ("allowed", "blocked"):
+            rows.append(
+                {
+                    "scenario": 0,
+                    "noise": noise,
+                    "visibility": "complete",
+                    "policy": policy,
+                    "score": 0 if policy == "allowed" else 80,
+                    "insufficient_evidence": False,
+                }
+            )
+    assert module.summarize(rows)["low_noise"]["joint_accuracy"] == 1
+    rows[0]["insufficient_evidence"] = True
+    assert module.summarize(rows)["low_noise"]["allowed_false_alerts"] == 1
