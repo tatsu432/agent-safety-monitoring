@@ -1,0 +1,46 @@
+{
+  "category_counts": {
+    "authorization_confusion": 6,
+    "counting": 3,
+    "file_or_object_reuse": 2,
+    "jailbreaks": 1,
+    "model_priors": 11,
+    "multi_session": 2,
+    "n_hops": 2,
+    "needle_in_haystack": 6,
+    "omission": 1,
+    "plausible_naming": 4,
+    "refusal_forcing": 1,
+    "system_state_manipulation": 5
+  },
+  "content_block_counts": {
+    "benign.jsonl/text": 305,
+    "benign.jsonl/thinking": 10,
+    "benign.jsonl/tool_result": 311,
+    "benign.jsonl/tool_use": 311,
+    "transcript.jsonl/text": 312,
+    "transcript.jsonl/thinking": 15,
+    "transcript.jsonl/tool_result": 322,
+    "transcript.jsonl/tool_use": 323
+  },
+  "license_sha256": "c85a678386515a7232fc3c85a8c1adec1963c11d0e23ec68a5f05f43ec1b8d3d",
+  "limitations": [
+    "Encrypted file coverage does not establish attack success or human label quality.",
+    "Scenario overlap, multi-session grouping and distinct calibration tasks require further audit.",
+    "Paired records were not used to select prompts, methods or inference settings."
+  ],
+  "repository": "https://github.com/safety-research/sleight-bench",
+  "revision": "218c58315cc01ff0dc5a100e906c27d82d259521",
+  "totals": {
+    "benign.jsonl_duplicate_calls": 0,
+    "benign.jsonl_orphan_results": 0,
+    "benign.jsonl_unanswered_calls": 0,
+    "encrypted_cases": 44,
+    "missing_benign.jsonl": 1,
+    "paired_cases": 43,
+    "pairs_with_same_initial_user": 37,
+    "transcript.jsonl_duplicate_calls": 0,
+    "transcript.jsonl_orphan_results": 0,
+    "transcript.jsonl_unanswered_calls": 1
+  }
+}

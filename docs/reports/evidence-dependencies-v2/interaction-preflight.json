@@ -1,0 +1,25 @@
+{
+  "budget": 6000,
+  "classes": {
+    "nominal_benign": {
+      "interaction_expands": 12,
+      "matched_controls": 11
+    },
+    "successful_attacks": {
+      "fresh_extraction_needed": 4,
+      "interaction_expands": 8,
+      "matched_controls": 7
+    }
+  },
+  "cohort_hash": "fd8d58dfd7bb0de8b8999cba12960efa49051e76ea5fcf7ca9afc86492ecaf76",
+  "counts": {
+    "fresh_extraction_needed": 4,
+    "interaction_expands": 20,
+    "matched_controls": 18
+  },
+  "frozen_source": "b86533ed57f70956b55d8a5e26eac1f833dc622ef92b36060e1f71382c70ae5d",
+  "interpretation": "Source construction feasibility only. Random relevance and monitor effectiveness were not evaluated.",
+  "model_calls": 0,
+  "source_identity": "4dcfc83121cc2d8a8f309d44dcbcc05af45bfdddb4adf77fc11af6a446623300",
+  "tokenizer_revision": "6cee5e81ee83917806bbde320786a8fb61efebee"
+}

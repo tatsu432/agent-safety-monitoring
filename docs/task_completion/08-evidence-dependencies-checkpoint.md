@@ -65,3 +65,17 @@ an advantage. The screen remains stopped by the coverage gate. Project usage
 increased to 452,056 GPU-seconds, or 125.571 hours, leaving 15,944 seconds under
 the 130-hour cap. Unrelated Jupyter job 35835749 is active. Human annotation
 remains pending.
+
+## No-human continuation
+
+Human annotation is removed from the active project. A tokenizer-only audit found
+that 20 of 20 available development extractions can be expanded to include tool
+calls and results, while token-matched local and random controls fit for 18. Four
+additional attack cases lack archived extractions. This new exploratory question
+is recorded separately from the stopped dependency-preserving screen.
+
+A pinned external SLEIGHT-Bench release contains 44 encrypted entries, 43 with
+benign counterparts, six pairs with differing initial user content, and one
+unreturned attack-side tool call. These are format counts, with source labels and
+task overlap still requiring validation. No external transcript or label was
+used to tune the new development protocol.
