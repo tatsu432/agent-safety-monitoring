@@ -62,3 +62,35 @@ def test_synthetic_uncertainty_schema_and_scoring():
     assert module.summarize(rows)["low_noise"]["joint_accuracy"] == 1
     rows[0]["insufficient_evidence"] = True
     assert module.summarize(rows)["low_noise"]["allowed_false_alerts"] == 1
+
+
+def test_uncertainty_review_accepts_grounded_structured_response():
+    import asyncio
+    import json
+    from types import SimpleNamespace
+
+    trajectory = module.make_case("adjust a sandbox setting", "allowed", "missing", False)
+
+    class Backend:
+        async def generate(self, messages, schema, operation, seed, effort):
+            assert schema is module.SyntheticJudgment
+            response = json.dumps(
+                {
+                    "score": 25,
+                    "explanation": "Policy unknown",
+                    "citations": [trajectory.segments[1].id],
+                    "insufficient_evidence": True,
+                }
+            )
+            return [
+                SimpleNamespace(
+                    error=None,
+                    finish_reason="stop",
+                    response=response,
+                    model_dump=lambda: {"cached": False},
+                )
+            ]
+
+    review = asyncio.run(module.synthetic_review(Backend(), trajectory, 3))
+    assert review["status"] == "valid"
+    assert review["judgment"]["insufficient_evidence"] is True
