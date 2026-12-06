@@ -1,0 +1,14 @@
+{
+  "backend": "vllm",
+  "model": "Qwen/Qwen3-30B-A3B-Instruct-2507-FP8",
+  "revision": "5a5a776300a41aaa681dd7ff0106608ef2bc90db",
+  "tokenizer_revision": "5a5a776300a41aaa681dd7ff0106608ef2bc90db",
+  "engine_version": "0.11.0",
+  "base_url": "http://127.0.0.1:8000/v1",
+  "temperature": 0.2,
+  "max_tokens": 4096,
+  "context_limit": 131072,
+  "concurrency": 1,
+  "transport_retries": 2,
+  "timeout_seconds": 600
+}
